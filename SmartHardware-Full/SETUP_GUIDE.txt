@@ -1,0 +1,323 @@
+# ============================================================
+# ATHUKORALA TRADERS - Smart Hardware Inventory
+# COMPLETE SETUP GUIDE - User Authentication Module
+# IT24100108 - Sanjana B.A.
+# ============================================================
+
+## WHAT YOU WILL BUILD:
+- ✅ Login Page (Customer login + Staff/Admin login toggle)
+- ✅ Register Page (Customer self-registration)
+- ✅ Customer Dashboard
+- ✅ Admin Dashboard
+- ✅ Staff Dashboard
+- ✅ Profile Page (view + edit + change password)
+- ✅ Manage Users Page (Admin: create/edit/delete users - FULL CRUD)
+- ✅ Database connected to SQL Server (smarthd / sa / 123456)
+- ✅ Black & Yellow theme for Athukorala Traders
+
+============================================================
+## PART 1: DATABASE SETUP (SQL Server Management Studio)
+============================================================
+
+STEP 1: Open SQL Server Management Studio (SSMS)
+- Connect with:
+  - Server: localhost
+  - Authentication: SQL Server Authentication
+  - Username: sa
+  - Password: 123456
+
+STEP 2: Run the database script
+- Click "New Query" at the top
+- Copy ALL contents from: database/setup.sql
+- Paste into the query window
+- Press F5 or click "Execute"
+- You should see: "Database setup complete!" in the Messages tab
+
+STEP 3: Verify the database
+- In the left panel (Object Explorer), expand:
+  - Databases → smarthd → Tables → dbo.users
+- Right-click dbo.users → "Select Top 1000 Rows"
+- You should see 2 rows (Admin and Staff accounts)
+
+Default accounts created:
+- Admin: admin@athukoralatraders.com / admin123
+- Staff: staff@athukoralatraders.com / staff123
+
+============================================================
+## PART 2: BACKEND SETUP (Spring Boot in VS Code)
+============================================================
+
+STEP 1: Create a new Spring Boot project
+- Go to: https://start.spring.io
+- Fill in:
+  - Project: Maven
+  - Language: Java
+  - Spring Boot: 3.2.0
+  - Group: com.athukorala
+  - Artifact: smarthardware
+  - Packaging: Jar
+  - Java: 17
+- Click "Generate" - this downloads a ZIP file
+- Extract the ZIP to a folder (e.g., C:\Projects\smarthardware)
+- Open that folder in VS Code
+
+STEP 2: Replace pom.xml
+- Open pom.xml in your project
+- Replace its ENTIRE content with the code from: backend/pom.xml
+
+STEP 3: Create the folder structure
+Create these folders inside: src/main/java/com/athukorala/smarthardware/
+
+  smarthardware/
+  ├── model/
+  ├── repository/
+  ├── controller/
+  ├── security/
+  └── config/
+
+STEP 4: Create Java files
+Copy each file to the correct location:
+
+FILE 1: src/main/java/com/athukorala/smarthardware/model/User.java
+→ Copy from: backend/User.java
+
+FILE 2: src/main/java/com/athukorala/smarthardware/repository/UserRepository.java
+→ Copy from: backend/UserRepository.java
+
+FILE 3: src/main/java/com/athukorala/smarthardware/security/JwtUtil.java
+→ Copy from: backend/JwtUtil.java
+
+FILE 4: src/main/java/com/athukorala/smarthardware/controller/AuthController.java
+→ Copy from: backend/AuthController.java
+
+FILE 5: src/main/java/com/athukorala/smarthardware/controller/UserController.java
+→ Copy from: backend/UserController.java
+
+FILE 6: src/main/java/com/athukorala/smarthardware/config/SecurityConfig.java
+→ Copy from: backend/SecurityConfig.java
+
+STEP 5: Update application.properties
+- File location: src/main/resources/application.properties
+- Replace its content with: backend/application.properties
+
+STEP 6: Run the Spring Boot app
+- Open VS Code Terminal (Ctrl + ` )
+- Type: mvn spring-boot:run
+- Wait for: "Started SmarthardwareApplication on port 8080"
+- Your backend is now running at: http://localhost:8080
+
+IMPORTANT: Keep this terminal open while working on frontend!
+
+============================================================
+## PART 3: FRONTEND SETUP (React in VS Code)
+============================================================
+
+STEP 1: Create React App
+- Open a NEW terminal in VS Code (don't close the backend terminal)
+- Navigate to a separate folder: cd C:\Projects
+- Run: npx create-react-app smarthardware-frontend
+- Wait for it to finish (may take 2-3 minutes)
+- Run: cd smarthardware-frontend
+
+STEP 2: Install required packages
+Run these commands one by one:
+
+  npm install react-router-dom
+  npm install axios
+
+STEP 3: Create the folder structure
+Inside src/, create these folders:
+
+  src/
+  ├── pages/
+  └── components/
+
+STEP 4: Copy all frontend files
+
+src/App.js → Copy from: frontend/App.js
+src/App.css → Copy from: frontend/App.css
+
+src/pages/LoginPage.js → Copy from: frontend/LoginPage.js
+src/pages/LoginPage.css → Copy from: frontend/LoginPage.css
+src/pages/RegisterPage.js → Copy from: frontend/RegisterPage.js
+src/pages/RegisterPage.css → Copy from: frontend/RegisterPage.css
+src/pages/CustomerDashboard.js → Copy from: frontend/CustomerDashboard.js
+src/pages/AdminDashboard.js → Copy from: frontend/AdminDashboard.js
+src/pages/StaffDashboard.js → Copy from: frontend/StaffDashboard.js
+src/pages/ProfilePage.js → Copy from: frontend/ProfilePage.js
+src/pages/ManageUsers.js → Copy from: frontend/ManageUsers.js
+
+src/components/Navbar.js → Copy from: frontend/Navbar.js
+
+STEP 5: Start the React app
+- In the frontend terminal, run: npm start
+- Browser opens automatically at: http://localhost:3000
+- You should see the Login page with black & yellow theme!
+
+============================================================
+## PART 4: TESTING YOUR APPLICATION
+============================================================
+
+TEST 1: Customer Registration
+1. Go to http://localhost:3000
+2. Click "Create Account"
+3. Fill in: Name, Email, Password (6+ chars), Phone (07XXXXXXXX), Address
+4. Click "Create Account"
+5. ✅ Should redirect to login with "success" message
+6. Open SSMS → Run: SELECT * FROM smarthd.dbo.users
+7. ✅ Your new user should appear in the table!
+
+TEST 2: Customer Login
+1. On Login page, "Customer Login" tab is selected by default
+2. Enter the email and password you just registered
+3. Click "Sign In"
+4. ✅ Should redirect to Customer Dashboard
+
+TEST 3: Admin Login
+1. Click "Staff / Admin Login" tab
+2. Email: admin@athukoralatraders.com
+3. Password: admin123
+4. Click "Sign In"
+5. ✅ Should redirect to Admin Dashboard
+
+TEST 4: Staff Login
+1. Click "Staff / Admin Login" tab
+2. Email: staff@athukoralatraders.com
+3. Password: staff123
+4. Click "Sign In"
+5. ✅ Should redirect to Staff Dashboard
+
+TEST 5: Role Protection
+1. Login as Customer
+2. Try to access: http://localhost:3000/admin-dashboard
+3. ✅ Should redirect back to /login (access denied)
+
+TEST 6: Profile Update
+1. Login as any user
+2. Click "Profile" in navbar
+3. Click "Edit Profile"
+4. Change name or phone
+5. Click "Save Changes"
+6. ✅ Changes saved — verify in SSMS database!
+
+TEST 7: CRUD - Manage Users (Admin only)
+1. Login as Admin
+2. Click "Manage Users" in navbar
+3. ✅ See all users in the table
+4. Click "+ Add New User" → fill form → Create
+5. Click "Edit" on any user → change something → Save
+6. Click "Delete" → confirm
+7. ✅ All changes reflect immediately in database!
+
+============================================================
+## PART 5: UNDERSTANDING THE FLOW
+============================================================
+
+HOW LOGIN WORKS:
+1. User enters email + password on frontend
+2. React sends POST request to: http://localhost:8080/api/auth/login
+3. Spring Boot checks if email exists in database
+4. Spring Boot checks if password matches (BCrypt comparison)
+5. If valid: generates JWT token and sends back to React
+6. React saves token in localStorage
+7. React redirects user to their dashboard based on role
+
+HOW REGISTRATION WORKS:
+1. User fills registration form
+2. React sends POST to: http://localhost:8080/api/auth/register
+3. Spring Boot checks if email is already registered
+4. If new: encrypts password with BCrypt, saves to database
+5. React shows success message and redirects to login
+
+HOW DATABASE UPDATES WORK:
+- Every time a user registers → new row added to users table
+- Every time profile is updated → that row is updated
+- Every time admin creates user → new row added
+- Every time admin deletes → row is removed
+
+============================================================
+## PART 6: API REFERENCE (All Endpoints)
+============================================================
+
+POST   /api/auth/register           → Register new customer
+POST   /api/auth/login              → Login (all roles)
+GET    /api/auth/profile/{userId}   → Get profile
+PUT    /api/auth/profile/{userId}   → Update profile
+PUT    /api/auth/change-password/{userId} → Change password
+
+GET    /api/users                   → Get all users (Admin)
+GET    /api/users/{id}              → Get one user (Admin)
+POST   /api/users                   → Create user (Admin)
+PUT    /api/users/{id}              → Update user (Admin)
+DELETE /api/users/{id}              → Delete user (Admin)
+
+============================================================
+## TROUBLESHOOTING
+============================================================
+
+PROBLEM: "Cannot connect to database"
+FIX: Make sure SQL Server is running. Open SSMS and check.
+     Make sure SQL Server Browser service is running.
+     Check: application.properties has correct password (123456)
+
+PROBLEM: "CORS error" in browser console
+FIX: Make sure both backend (port 8080) AND frontend (port 3000) are running.
+     The SecurityConfig.java already allows localhost:3000
+
+PROBLEM: "npm command not found"
+FIX: Install Node.js from https://nodejs.org (LTS version)
+
+PROBLEM: "mvn command not found"
+FIX: Install Maven from https://maven.apache.org/download.cgi
+     OR use VS Code Spring Boot extension
+
+PROBLEM: Port 8080 already in use
+FIX: In application.properties, change server.port=8080 to server.port=8081
+     Then update all axios URLs in React from :8080 to :8081
+
+PROBLEM: Login says "Invalid email or password"
+FIX: Make sure you ran the SQL script correctly.
+     Check if users exist: SELECT * FROM smarthd.dbo.users
+     For default admin, password is: admin123 (not encrypted, raw)
+
+============================================================
+## FILE STRUCTURE SUMMARY
+============================================================
+
+BACKEND (Spring Boot):
+smarthardware/
+├── pom.xml
+└── src/main/
+    ├── java/com/athukorala/smarthardware/
+    │   ├── SmarthardwareApplication.java  (auto-created)
+    │   ├── model/User.java
+    │   ├── repository/UserRepository.java
+    │   ├── controller/AuthController.java
+    │   ├── controller/UserController.java
+    │   ├── security/JwtUtil.java
+    │   └── config/SecurityConfig.java
+    └── resources/
+        └── application.properties
+
+FRONTEND (React):
+smarthardware-frontend/src/
+├── App.js
+├── App.css
+├── components/
+│   └── Navbar.js
+└── pages/
+    ├── LoginPage.js + LoginPage.css
+    ├── RegisterPage.js + RegisterPage.css
+    ├── CustomerDashboard.js
+    ├── AdminDashboard.js
+    ├── StaffDashboard.js
+    ├── ProfilePage.js
+    └── ManageUsers.js
+
+DATABASE:
+smarthd (SQL Server)
+└── dbo.users (table with all user accounts)
+
+============================================================
+Good luck with your project! - Group Y2.S2.WD.DS-02-G18
+============================================================

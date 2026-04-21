@@ -1,0 +1,377 @@
+/* File: src/App.css */
+/* ================================================
+   ATHUKORALA TRADERS - Black & Yellow Theme
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* CSS Variables */
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark-card: #1a1a1a;
+  --dark-border: #2a2a2a;
+  --yellow: #FFD700;
+  --yellow-bright: #FFF000;
+  --yellow-dark: #B8860B;
+  --yellow-glow: rgba(255, 215, 0, 0.15);
+  --text-white: #ffffff;
+  --text-light: #cccccc;
+  --text-muted: #888888;
+  --error: #ff4444;
+  --success: #00cc66;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text-white);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* ================================================
+   COMMON COMPONENTS
+   ================================================ */
+
+.page-container {
+  min-height: 100vh;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.card-yellow-border {
+  border-color: var(--yellow);
+  box-shadow: 0 0 20px var(--yellow-glow);
+}
+
+/* Buttons */
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--black);
+  border: none;
+  padding: 12px 24px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-yellow:hover {
+  background: var(--yellow-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn-yellow:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+  padding: 10px 20px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--yellow-glow);
+  box-shadow: 0 0 10px var(--yellow-glow);
+}
+
+.btn-danger {
+  background: var(--error);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+  background: #ff2222;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: #222222;
+  border: 1px solid var(--dark-border);
+  color: var(--text-white);
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 2px var(--yellow-glow);
+}
+
+.form-group select option {
+  background: #222222;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--dark);
+  border-bottom: 2px solid var(--yellow);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+}
+
+.navbar-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.navbar-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover {
+  color: var(--yellow);
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-badge {
+  background: var(--yellow-glow);
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Page Title */
+.page-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 36px;
+  color: var(--yellow);
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  background: #1f1f1f;
+  color: var(--yellow);
+  text-align: left;
+  padding: 12px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--dark-border);
+  font-size: 12px;
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #1e1e1e;
+  color: var(--text-light);
+  vertical-align: middle;
+}
+
+.data-table tr:hover td {
+  background: rgba(255, 215, 0, 0.03);
+}
+
+/* Alerts */
+.alert {
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+
+.alert-success {
+  background: rgba(0, 204, 102, 0.1);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+/* Role badges */
+.role-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.role-admin { background: rgba(255, 215, 0, 0.15); color: var(--yellow); border: 1px solid var(--yellow); }
+.role-staff { background: rgba(0, 153, 255, 0.15); color: #4db8ff; border: 1px solid #4db8ff; }
+.role-customer { background: rgba(0, 204, 102, 0.15); color: var(--success); border: 1px solid var(--success); }
+
+.status-active { color: var(--success); font-weight: 600; font-size: 12px; }
+.status-inactive { color: var(--error); font-weight: 600; font-size: 12px; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: var(--dark-card);
+  border: 1px solid var(--yellow);
+  border-radius: 8px;
+  padding: 32px;
+  width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.1);
+}
+
+.modal-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 24px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--dark-border);
+  margin: 20px 0;
+}
+
+/* Link */
+.link-yellow {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link-yellow:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--yellow-dark); }
